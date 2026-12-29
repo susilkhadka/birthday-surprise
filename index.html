@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Surprise ♡</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for playful scrapbook typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Tone.js for cute UI sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <style>
+    :root {
+      --stripe-a: #fff6c9;
+      --stripe-b: #ffe998;
+      --lavender: #c9b6ff;
+      --lavender-soft: #dfd3ff;
+      --lavender-dark: #5c4399;
+      --pink-tape: #ffb3d1;
+      --pink-tape-dark: #ff8fb8;
+      --ink: #2b2142;
+      --cream: #fffdf5;
+      --paper: #fcf5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      color: var(--ink);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--stripe-a) 0px,
+        var(--stripe-a) 26px,
+        var(--stripe-b) 26px,
+        var(--stripe-b) 52px
+      );
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Gingham Pink Washi Tape */
+    .washi-tape {
+      background-color: #ffd6e6;
+      background-image:
+        linear-gradient(90deg, rgba(255, 143, 184, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(255, 143, 184, 0.45) 50%, transparent 50%);
+      background-size: 14px 14px;
+      box-shadow: 0 3px 6px rgba(43, 33, 66, 0.14);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+    }
+
+    /* Scalloped / Torn lavender corner blobs */
+    .corner-blob-tl {
+      position: fixed;
+      top: -64px;
+      left: -64px;
+      width: 240px;
+      height: 240px;
+      background: var(--lavender);
+      border: 3px solid var(--ink);
+      border-radius: 42% 58% 64% 36% / 44% 36% 64% 56%;
+      box-shadow: 8px 8px 0 rgba(92, 67, 153, 0.18);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .corner-blob-br {
+      position: fixed;
+      bottom: -68px;
+      right: -68px;
+      width: 250px;
+      height: 250px;
+      background: var(--lavender);
+      border: 3px solid var(--ink);
+      border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%;
+      box-shadow: -8px -8px 0 rgba(92, 67, 153, 0.18);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Scattered stars */
+    .star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { transform: scale(0.9) rotate(-6deg); opacity: 0.75; }
+      100% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+    }
+
+    /* Screen transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scrapbook-card {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 12px 0 rgba(43, 33, 66, 0.14);
+    }
+
+    /* Wavy lavender keypad panel */
+    .lavender-panel {
+      background: linear-gradient(160deg, #d7c7ff 0%, #c1aaff 100%);
+      border: 3px solid var(--ink);
+      border-radius: 30px 26px 32px 24px;
+      box-shadow: 0 8px 0 rgba(92, 67, 153, 0.28);
+    }
+
+    /* Key buttons */
+    .num-btn {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(43, 33, 66, 0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .num-btn:hover {
+      background: #f5efff;
+      transform: translateY(-1px);
+    }
+
+    .num-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(43, 33, 66, 0.18);
+    }
+
+    /* Playful pill button */
+    .pill-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 5px 0 rgba(43, 33, 66, 0.2);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(43, 33, 66, 0.2);
+    }
+
+    .pill-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(43, 33, 66, 0.2);
+    }
+
+    /* Cutout birthday letters */
+    .cutout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: 0 5px 0 rgba(43, 33, 66, 0.18);
+      line-height: 1.05;
+    }
+
+    /* Lined cream letter paper */
+    .lined-paper {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(124, 98, 180, 0.16) 31px,
+        rgba(124, 98, 180, 0.16) 32px
+      );
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 10px 0 rgba(43, 33, 66, 0.12);
+    }
+
+    /* Polaroid frame */
+    .polaroid {
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      padding: 10px 10px 26px;
+      border-radius: 12px;
+      box-shadow: 0 6px 0 rgba(43, 33, 66, 0.12);
+      transition: transform 0.22s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      z-index: 10;
+    }
+
+    /* Shake animation for wrong passcode */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.36s ease-in-out;
+    }
+
+    /* Hub card hover bob */
+    .hub-item {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .hub-item:hover {
+      transform: translateY(-8px) rotate(-1.5deg);
+    }
+
+    /* Subtle floating animation for stickers */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .floaty {
+      animation: floaty 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+  <!-- Decorative Scalloped Lavender Paper Corners -->
+  <div class="corner-blob-tl"></div>
+  <div class="corner-blob-br"></div>
+
+  <!-- Scattered Decorative Stars -->
+  <svg class="star top-8 left-[22%] w-7 h-7 text-[#a98bff]" viewBox="0 0 24 24" fill="currentColor" stroke="#2b2142" stroke-width="1.5">
+    <path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.7 5.8 21l1.2-7-5-4.8 7.1-1z"/>
+  </svg>
+  <svg class="star top-[14%] right-[14%] w-8 h-8 text-[#ffd85d]" viewBox="0 0 24 24" fill="currentColor" stroke="#2b2142" stroke-width="1.5" style="animation-delay:0.8s">
+    <path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.7 5.8 21l1.2-7-5-4.8 7.1-1z"/>
+  </svg>
+  <svg class="star bottom-[16%] left-[10%] w-9 h-9 text-[#ffd85d]" viewBox="0 0 24 24" fill="currentColor" stroke="#2b2142" stroke-width="1.5" style="animation-delay:1.4s">
+    <path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.7 5.8 21l1.2-7-5-4.8 7.1-1z"/>
+  </svg>
+  <svg class="star bottom-[22%] right-[8%] w-6 h-6 text-[#a98bff]" viewBox="0 0 24 24" fill="currentColor" stroke="#2b2142" stroke-width="1.5" style="animation-delay:0.4s">
+    <path d="M12 2l2.9 6.2L22 9.2l-5 4.8 1.2 7L12 17.7 5.8 21l1.2-7-5-4.8 7.1-1z"/>
+  </svg>
+
+  <!-- Discreet Top-Left Customize Photos Button -->
+  <button
+    onclick="openCustomizer()"
+    class="fixed top-3 left-3 z-40 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border-2 border-[#2b2142] text-xs font-semibold shadow-sm flex items-center gap-1.5 transition"
+    title="Customize Photos & Passcode"
+  >
+    <span>Customize Photos</span>
+  </button>
+
+  <!-- Top-Right Sound Toggle -->
+  <button
+    id="soundToggleBtn"
+    onclick="toggleSound()"
+    class="fixed top-3 right-3 z-40 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border-2 border-[#2b2142] text-xs font-semibold shadow-sm flex items-center gap-1.5 transition"
+    title="Toggle cute click sounds"
+  >
+    <span id="soundIcon">🔊</span>
+    <span id="soundLabel" class="hidden sm:inline">Sound On</span>
+  </button>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="relative z-10 w-full max-w-[960px]">
+
+    <!-- ============================================================
+         SCREEN 1: PASSCODE LOCK SCREEN
+    ============================================================ -->
+    <section id="screen-lock" class="screen active flex-col md:flex-row items-center justify-center gap-6 md:gap-8 w-full min-h-[540px] p-4 sm:p-8 scrapbook-card">
+      <!-- Left: Scalloped Purple Photo Frame with Gold Bow & Daisy -->
+      <div class="flex flex-col items-center justify-center w-full md:w-1/2 relative">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+          <!-- Gold Ribbon Bow on Top -->
+          <svg class="absolute -top-7 left-1/2 -translate-x-1/2 w-24 h-16 z-20 drop-shadow-sm" viewBox="0 0 120 80">
+            <path d="M60 36 C42 10, 12 10, 16 34 C19 50, 44 46, 60 38 Z" fill="#f7c948" stroke="#2b2142" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M60 36 C78 10, 108 10, 104 34 C101 50, 76 46, 60 38 Z" fill="#f7c948" stroke="#2b2142" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M52 40 L38 72 L52 64 L58 72 L60 40 Z" fill="#e5b12e" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M68 40 L82 72 L68 64 L62 72 L60 40 Z" fill="#e5b12e" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="60" cy="36" r="10" fill="#ffe175" stroke="#2b2142" stroke-width="3.5"/>
+          </svg>
+
+          <!-- Circular Scalloped Purple Frame -->
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 260 260">
+            <path d="
+              M130 12
+              C146 6, 162 12, 170 25
+              C186 22, 200 32, 204 47
+              C220 49, 232 62, 232 78
+              C246 84, 253 100, 248 115
+              C259 125, 259 142, 248 152
+              C253 167, 246 183, 232 189
+              C232 205, 220 218, 204 220
+              C200 235, 186 245, 170 242
+              C162 255, 146 261, 130 255
+              C114 261, 98 255, 90 242
+              C74 245, 60 235, 56 220
+              C40 218, 28 205, 28 189
+              C14 183, 7 167, 12 152
+              C1 142, 1 125, 12 115
+              C7 100, 14 84, 28 78
+              C28 62, 40 49, 56 47
+              C60 32, 74 22, 90 25
+              C98 12, 114 6, 130 12Z"
+              fill="#b99dff" stroke="#2b2142" stroke-width="4" transform="scale(0.95) translate(6, 4)" />
+          </svg>
+
+          <!-- Inner Photo -->
+          <div class="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full border-[4px] border-[#2b2142] overflow-hidden bg-white shadow-inner">
+            <img id="img-lock" src="assets/photo1.jpg" alt="Couple Photo" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Small White Daisy Flower at Bottom Right -->
+          <svg class="absolute bottom-2 right-2 w-14 h-14 z-20 drop-shadow-sm" viewBox="0 0 80 80">
+            <g transform="translate(40,40)">
+              <ellipse cx="0" cy="-18" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="0" cy="18" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="-18" cy="0" rx="15" ry="9" fill="#fff" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="18" cy="0" rx="15" ry="9" fill="#fff" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="-13" cy="-13" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5" transform="rotate(-45 -13 -13)"/>
+              <ellipse cx="13" cy="-13" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5" transform="rotate(45 13 -13)"/>
+              <ellipse cx="-13" cy="13" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5" transform="rotate(45 -13 13)"/>
+              <ellipse cx="13" cy="13" rx="9" ry="15" fill="#fff" stroke="#2b2142" stroke-width="2.5" transform="rotate(-45 13 13)"/>
+              <circle cx="0" cy="0" r="10" fill="#ffd85d" stroke="#2b2142" stroke-width="2.5"/>
+            </g>
+          </svg>
+        </div>
+        <p class="mt-3 text-sm font-hand text-xl text-[#5c4399]">for my favorite person ♡</p>
+      </div>
+
+      <!-- Right: Wavy Lavender Passcode Panel -->
+      <div class="w-full md:w-1/2 max-w-sm relative pt-5">
+        <!-- Pink Gingham Washi Tape -->
+        <div class="washi-tape absolute top-1 left-1/2 -translate-x-1/2 w-36 h-8 -rotate-2 z-20 rounded-sm"></div>
+
+        <div id="passcodePanel" class="lavender-panel p-6 sm:p-7 text-center relative z-10">
+          <h2 class="font-script text-2xl sm:text-3xl text-[#2b2142] mt-2 mb-4">Enter a passcode</h2>
+
+          <!-- 4 Passcode Boxes -->
+          <div id="passcodeDots" class="flex justify-center gap-3 mb-5">
+            <div class="w-12 h-12 sm:w-13 sm:h-13 bg-white border-[3px] border-[#2b2142] rounded-xl flex items-center justify-center text-3xl font-bold shadow-inner"></div>
+            <div class="w-12 h-12 sm:w-13 sm:h-13 bg-white border-[3px] border-[#2b2142] rounded-xl flex items-center justify-center text-3xl font-bold shadow-inner"></div>
+            <div class="w-12 h-12 sm:w-13 sm:h-13 bg-white border-[3px] border-[#2b2142] rounded-xl flex items-center justify-center text-3xl font-bold shadow-inner"></div>
+            <div class="w-12 h-12 sm:w-13 sm:h-13 bg-white border-[3px] border-[#2b2142] rounded-xl flex items-center justify-center text-3xl font-bold shadow-inner"></div>
+          </div>
+
+          <!-- 3x4 Circular Keypad -->
+          <div id="keypad" class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto"></div>
+
+          <p id="lockMsg" class="mt-3 text-sm font-semibold text-[#5c4399] min-h-[20px]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2: TEASE SCREEN ("wanna see it?")
+    ============================================================ -->
+    <section id="screen-tease" class="screen flex-col items-center justify-center text-center w-full min-h-[540px] p-6 sm:p-10 scrapbook-card relative overflow-hidden">
+      <div class="washi-tape absolute -top-2 left-10 w-28 h-7 rotate-[-8deg] opacity-90"></div>
+      <div class="washi-tape absolute -top-2 right-10 w-28 h-7 rotate-[6deg] opacity-90"></div>
+
+      <!-- Happy Tease State -->
+      <div id="tease-happy" class="flex flex-col items-center">
+        <p class="font-hand text-2xl sm:text-3xl text-[#5c4399] mb-1">psst... i made something for you ♡</p>
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#6f4bd8] tracking-tight mb-5">wanna see it?</h1>
+
+        <!-- Cute Kawaii Cat with Pink Bow Holding Pink Tulips -->
+        <div class="floaty mb-6">
+          <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md" viewBox="0 0 220 220">
+            <!-- Soft halo circle -->
+            <circle cx="110" cy="115" r="88" fill="#f3ecff" stroke="#2b2142" stroke-width="3" stroke-dasharray="7 6"/>
+            <!-- Ears -->
+            <path d="M58 88 L48 40 L92 66 Z" fill="#fff5eb" stroke="#2b2142" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M62 78 L56 50 L82 67 Z" fill="#ffc4d9"/>
+            <path d="M162 88 L172 40 L128 66 Z" fill="#fff5eb" stroke="#2b2142" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M158 78 L164 50 L138 67 Z" fill="#ffc4d9"/>
+            <!-- Cat Head & Body -->
+            <ellipse cx="110" cy="116" rx="62" ry="54" fill="#fff5eb" stroke="#2b2142" stroke-width="3.5"/>
+            <!-- Pink Bow on ear -->
+            <g transform="translate(148, 56) rotate(18)">
+              <ellipse cx="-14" cy="0" rx="14" ry="9" fill="#ff9cc2" stroke="#2b2142" stroke-width="3"/>
+              <ellipse cx="14" cy="0" rx="14" ry="9" fill="#ff9cc2" stroke="#2b2142" stroke-width="3"/>
+              <circle cx="0" cy="0" r="6" fill="#ff6b9e" stroke="#2b2142" stroke-width="2.5"/>
+            </g>
+            <!-- Eyes & Blush -->
+            <circle cx="86" cy="110" r="7" fill="#2b2142"/>
+            <circle cx="84" cy="107" r="2.5" fill="#fff"/>
+            <circle cx="134" cy="110" r="7" fill="#2b2142"/>
+            <circle cx="132" cy="107" r="2.5" fill="#fff"/>
+            <ellipse cx="72" cy="124" rx="9" ry="5.5" fill="#ffb3cf" opacity="0.85"/>
+            <ellipse cx="148" cy="124" rx="9" ry="5.5" fill="#ffb3cf" opacity="0.85"/>
+            <!-- Cute Nose & Smile -->
+            <path d="M105 119 L115 119 L110 125 Z" fill="#ff8fb8"/>
+            <path d="M100 128 Q105 134 110 128 Q115 134 120 128" fill="none" stroke="#2b2142" stroke-width="3" stroke-linecap="round"/>
+            <!-- Bouquet of Pink Tulips -->
+            <g transform="translate(110, 162)">
+              <!-- Wrapper -->
+              <path d="M-30 -6 L30 -6 L14 34 L-14 34 Z" fill="#ffe6a7" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Stems -->
+              <line x1="-14" y1="-26" x2="-4" y2="-4" stroke="#4ea86a" stroke-width="4"/>
+              <line x1="0" y1="-32" x2="0" y2="-4" stroke="#4ea86a" stroke-width="4"/>
+              <line x1="14" y1="-26" x2="4" y2="-4" stroke="#4ea86a" stroke-width="4"/>
+              <!-- Tulips -->
+              <path d="M-24 -28 Q-14 -44 -4 -28 Q-4 -14 -14 -14 Q-24 -14 -24 -28Z" fill="#ff8fb8" stroke="#2b2142" stroke-width="2.5"/>
+              <path d="M-10 -34 Q0 -50 10 -34 Q10 -20 0 -20 Q-10 -20 -10 -34Z" fill="#ff6b9e" stroke="#2b2142" stroke-width="2.5"/>
+              <path d="M4 -28 Q14 -44 24 -28 Q24 -14 14 -14 Q4 -14 4 -28Z" fill="#ffb3d1" stroke="#2b2142" stroke-width="2.5"/>
+              <!-- Paws holding bouquet -->
+              <circle cx="-20" cy="4" r="10" fill="#fff5eb" stroke="#2b2142" stroke-width="3"/>
+              <circle cx="20" cy="4" r="10" fill="#fff5eb" stroke="#2b2142" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="goTo('screen-banner')" class="pill-btn px-8 py-3 rounded-full bg-[#c9b6ff] hover:bg-[#bca3ff] text-lg font-bold text-[#2b2142]">
+            Yes, show me!
+          </button>
+          <button onclick="showSadTease()" class="pill-btn px-7 py-3 rounded-full bg-white hover:bg-[#f7f2ff] text-lg font-bold text-[#5c4399]">
+            No
+          </button>
+        </div>
+      </div>
+
+      <!-- Sad Reaction State -->
+      <div id="tease-sad" class="hidden flex-col items-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#6f4bd8] mb-4">you hurt my tiny feelings...</h2>
+
+        <!-- Cute Big-Eyed Hamster with Two Pink Bows & Shy Paws -->
+        <div class="floaty mb-6">
+          <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md" viewBox="0 0 220 220">
+            <circle cx="110" cy="116" r="88" fill="#ffeef5" stroke="#2b2142" stroke-width="3" stroke-dasharray="7 6"/>
+            <!-- Hamster Ears -->
+            <circle cx="66" cy="70" r="18" fill="#d9a87e" stroke="#2b2142" stroke-width="3.5"/>
+            <circle cx="66" cy="70" r="9" fill="#ffb3c9"/>
+            <circle cx="154" cy="70" r="18" fill="#d9a87e" stroke="#2b2142" stroke-width="3.5"/>
+            <circle cx="154" cy="70" r="9" fill="#ffb3c9"/>
+            <!-- Body -->
+            <ellipse cx="110" cy="126" rx="64" ry="58" fill="#e5bd96" stroke="#2b2142" stroke-width="3.5"/>
+            <ellipse cx="110" cy="138" rx="44" ry="40" fill="#fff4e6"/>
+            <!-- Two Pink Bows -->
+            <g transform="translate(64, 52) rotate(-20)">
+              <ellipse cx="-11" cy="0" rx="11" ry="7" fill="#ff9cc2" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="11" cy="0" rx="11" ry="7" fill="#ff9cc2" stroke="#2b2142" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="4.5" fill="#ff6b9e" stroke="#2b2142" stroke-width="2"/>
+            </g>
+            <g transform="translate(156, 52) rotate(20)">
+              <ellipse cx="-11" cy="0" rx="11" ry="7" fill="#ff9cc2" stroke="#2b2142" stroke-width="2.5"/>
+              <ellipse cx="11" cy="0" rx="11" ry="7" fill="#ff9cc2" stroke="#2b2142" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="4.5" fill="#ff6b9e" stroke="#2b2142" stroke-width="2"/>
+            </g>
+            <!-- Huge Teary Puppy Eyes -->
+            <circle cx="84" cy="112" r="16" fill="#2b2142"/>
+            <circle cx="79" cy="106" r="6" fill="#fff"/>
+            <circle cx="89" cy="118" r="3" fill="#fff"/>
+            <circle cx="136" cy="112" r="16" fill="#2b2142"/>
+            <circle cx="131" cy="106" r="6" fill="#fff"/>
+            <circle cx="141" cy="118" r="3" fill="#fff"/>
+            <!-- Tear drop -->
+            <path d="M68 124 Q64 134 68 138 Q72 134 68 124Z" fill="#7bd3ff" stroke="#2b2142" stroke-width="1.5"/>
+            <!-- Shy Paws pointing together -->
+            <ellipse cx="96" cy="156" rx="13" ry="10" fill="#fff4e6" stroke="#2b2142" stroke-width="3"/>
+            <ellipse cx="124" cy="156" rx="13" ry="10" fill="#fff4e6" stroke="#2b2142" stroke-width="3"/>
+            <circle cx="110" cy="156" r="2.5" fill="#ffb3c9"/>
+          </svg>
+        </div>
+
+        <button onclick="goTo('screen-banner')" class="pill-btn px-7 py-3 rounded-full bg-[#ffb3d1] hover:bg-[#ff9cc2] text-base sm:text-lg font-bold text-[#2b2142]">
+          Okay, I'm sorry — show me!
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3: HAPPY BIRTHDAY CAMERA BANNER SCREEN
+    ============================================================ -->
+    <section id="screen-banner" class="screen flex-col items-center justify-center text-center w-full min-h-[540px] p-5 sm:p-9 scrapbook-card relative overflow-hidden">
+      <!-- Top Cutout Letters: HAPPYY -->
+      <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2.5 mb-5">
+        <span class="cutout text-3xl sm:text-5xl bg-[#ff9cc2] -rotate-3">H</span>
+        <span class="cutout text-3xl sm:text-5xl bg-[#ffe066] rotate-2">A</span>
+        <span class="cutout text-3xl sm:text-5xl bg-[#c9b6ff] -rotate-2">P</span>
+        <span class="cutout text-3xl sm:text-5xl bg-[#a5f3c8] rotate-3">P</span>
+        <span class="cutout text-3xl sm:text-5xl bg-[#99d8ff] -rotate-3">Y</span>
+        <span class="cutout text-3xl sm:text-5xl bg-[#ffbd88] rotate-2">Y</span>
+      </div>
+
+      <!-- Center Row: Kitten on left + Retro Silver/White Camera -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 w-full max-w-3xl my-1">
+        <!-- Cute Kitten with Flowers (left) -->
+        <div class="hidden md:flex flex-col items-center floaty">
+          <svg class="w-28 h-28" viewBox="0 0 120 120">
+            <path d="M30 48 L24 20 L48 36 Z" fill="#ffe2b8" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M90 48 L96 20 L72 36 Z" fill="#ffe2b8" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="64" rx="36" ry="32" fill="#ffe2b8" stroke="#2b2142" stroke-width="3"/>
+            <circle cx="46" cy="60" r="4.5" fill="#2b2142"/>
+            <circle cx="74" cy="60" r="4.5" fill="#2b2142"/>
+            <path d="M54 70 Q60 76 66 70" fill="none" stroke="#2b2142" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="38" cy="68" r="5" fill="#ff9cc2" opacity="0.8"/>
+            <circle cx="82" cy="68" r="5" fill="#ff9cc2" opacity="0.8"/>
+            <!-- Mini flower -->
+            <circle cx="60" cy="96" r="8" fill="#ff8fb8" stroke="#2b2142" stroke-width="2"/>
+            <circle cx="60" cy="96" r="3" fill="#ffe066"/>
+          </svg>
+        </div>
+
+        <!-- Retro Silver/White Digital Camera -->
+        <div class="relative bg-gradient-to-b from-[#f8f9fc] to-[#dde1ea] border-[4px] border-[#2b2142] rounded-[32px] p-4 sm:p-5 shadow-[0_10px_0_rgba(43,33,66,0.18)] w-full max-w-[460px]">
+          <!-- Top shutter button -->
+          <div class="w-12 h-3 bg-[#ff8fb8] border-2 border-[#2b2142] rounded-t-md absolute -top-3.5 left-10"></div>
+          <!-- "favorite person" tag -->
+          <div class="absolute -top-4 -right-2 bg-[#ffe066] border-2 border-[#2b2142] px-3 py-0.5 rounded-full text-xs font-bold rotate-6 shadow-sm z-20">
+            favorite person ♡
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_92px] gap-4 items-center">
+            <!-- Camera Screen with Couple Photo + Party Hats -->
+            <div class="relative h-48 sm:h-52 rounded-2xl border-[3px] border-[#2b2142] overflow-hidden bg-white">
+              <img id="img-banner" src="assets/photo2.jpg" alt="Birthday Couple" class="w-full h-full object-cover" />
+              <!-- Orange striped party hat stickers -->
+              <svg class="absolute top-1 left-[26%] w-10 h-12 -rotate-12 drop-shadow" viewBox="0 0 40 50">
+                <polygon points="20,4 4,44 36,44" fill="#ff9f43" stroke="#2b2142" stroke-width="2.5"/>
+                <line x1="12" y1="24" x2="28" y2="24" stroke="#fff" stroke-width="3"/>
+                <line x1="8" y1="34" x2="32" y2="34" stroke="#fff" stroke-width="3"/>
+                <circle cx="20" cy="4" r="4" fill="#ffe066" stroke="#2b2142" stroke-width="2"/>
+              </svg>
+              <svg class="absolute top-2 right-[26%] w-10 h-12 rotate-12 drop-shadow" viewBox="0 0 40 50">
+                <polygon points="20,4 4,44 36,44" fill="#ff9f43" stroke="#2b2142" stroke-width="2.5"/>
+                <line x1="12" y1="24" x2="28" y2="24" stroke="#fff" stroke-width="3"/>
+                <line x1="8" y1="34" x2="32" y2="34" stroke="#fff" stroke-width="3"/>
+                <circle cx="20" cy="4" r="4" fill="#ffe066" stroke="#2b2142" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <!-- Right camera controls -->
+            <div class="hidden sm:flex flex-col items-center justify-between h-full py-2">
+              <div class="w-6 h-6 rounded-full bg-[#fff] border-2 border-[#2b2142]"></div>
+              <div class="w-16 h-16 rounded-full bg-[#2b2142] border-4 border-[#c9cdd8] flex items-center justify-center shadow-inner">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#5c4399] to-[#a98bff] border-2 border-white/40"></div>
+              </div>
+              <div class="flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-[#ff8fb8] border border-[#2b2142]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#a5f3c8] border border-[#2b2142]"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Cutout Letters: BIRTHDAY -->
+      <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mt-5 mb-6">
+        <span class="cutout text-2xl sm:text-4xl bg-[#99d8ff] rotate-2">B</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#ff9cc2] -rotate-3">I</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#ffe066] rotate-2">R</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#c9b6ff] -rotate-2">T</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#a5f3c8] rotate-3">H</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#ffbd88] -rotate-2">D</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#ff9cc2] rotate-2">A</span>
+        <span class="cutout text-2xl sm:text-4xl bg-[#ffe066] -rotate-3">Y</span>
+      </div>
+
+      <button onclick="goTo('screen-hub')" class="pill-btn px-8 py-3 rounded-full bg-[#c9b6ff] hover:bg-[#b89eff] text-lg font-bold text-[#2b2142]">
+        Open your gifts →
+      </button>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 4: INTERACTIVE HUB ("click on each item to open")
+    ============================================================ -->
+    <section id="screen-hub" class="screen flex-col items-center justify-center text-center w-full min-h-[540px] p-6 sm:p-10 scrapbook-card">
+      <div class="inline-block bg-white border-[3px] border-[#2b2142] rounded-full px-7 py-2.5 shadow-[0_5px_0_rgba(43,33,66,0.14)] mb-10">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#5c4399]">click on each item to open</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 w-full max-w-3xl">
+        <!-- 1. Instant Camera Card -->
+        <button onclick="openHubItem('screen-memories', 'badge-cam')" class="hub-item relative bg-white border-[3px] border-[#2b2142] rounded-3xl p-6 shadow-[0_8px_0_rgba(43,33,66,0.14)] flex flex-col items-center">
+          <span id="badge-cam" class="hidden absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#69db7c] border-[3px] border-[#2b2142] text-white font-black flex items-center justify-center shadow">✓</span>
+          <svg class="w-36 h-36 mb-2" viewBox="0 0 160 150">
+            <!-- Polaroid peeking out -->
+            <rect x="46" y="88" width="68" height="52" rx="4" fill="#fff" stroke="#2b2142" stroke-width="3" transform="rotate(-3 80 114)"/>
+            <rect x="52" y="94" width="56" height="32" fill="#ffe6f0" transform="rotate(-3 80 114)"/>
+            <!-- Camera body -->
+            <rect x="22" y="34" width="116" height="76" rx="18" fill="#f7e6c9" stroke="#2b2142" stroke-width="3.5"/>
+            <rect x="22" y="64" width="116" height="22" fill="#a87c5a" stroke="#2b2142" stroke-width="3"/>
+            <circle cx="80" cy="70" r="24" fill="#fff" stroke="#2b2142" stroke-width="3.5"/>
+            <circle cx="80" cy="70" r="16" fill="#2b2142"/>
+            <circle cx="74" cy="64" r="5" fill="#fff" opacity="0.7"/>
+            <rect x="108" y="44" width="18" height="12" rx="4" fill="#ffe066" stroke="#2b2142" stroke-width="2"/>
+          </svg>
+          <span class="font-bold text-lg text-[#2b2142]">Memories</span>
+        </button>
+
+        <!-- 2. Pastel Lavender Envelope Card -->
+        <button onclick="openHubItem('screen-letter', 'badge-env')" class="hub-item relative bg-white border-[3px] border-[#2b2142] rounded-3xl p-6 shadow-[0_8px_0_rgba(43,33,66,0.14)] flex flex-col items-center">
+          <span id="badge-env" class="hidden absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#69db7c] border-[3px] border-[#2b2142] text-white font-black flex items-center justify-center shadow">✓</span>
+          <svg class="w-36 h-36 mb-2" viewBox="0 0 160 150">
+            <!-- Cream card peeking out -->
+            <rect x="34" y="22" width="92" height="70" rx="8" fill="#fff7dc" stroke="#2b2142" stroke-width="3"/>
+            <path d="M80 42 C75 34, 64 38, 66 47 C68 55, 80 62, 80 62 C80 62, 92 55, 94 47 C96 38, 85 34, 80 42Z" fill="#ff8fb8" stroke="#2b2142" stroke-width="2"/>
+            <!-- Envelope front -->
+            <rect x="18" y="54" width="124" height="78" rx="12" fill="#d7c7ff" stroke="#2b2142" stroke-width="3.5"/>
+            <path d="M18 60 L80 100 L142 60" fill="#c3adff" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="80" cy="96" r="10" fill="#ff9cc2" stroke="#2b2142" stroke-width="2.5"/>
+          </svg>
+          <span class="font-bold text-lg text-[#2b2142]">Letter</span>
+        </button>
+
+        <!-- 3. Vintage Cream Cassette Card -->
+        <button onclick="openHubItem('screen-music', 'badge-tap')" class="hub-item relative bg-white border-[3px] border-[#2b2142] rounded-3xl p-6 shadow-[0_8px_0_rgba(43,33,66,0.14)] flex flex-col items-center">
+          <span id="badge-tap" class="hidden absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#69db7c] border-[3px] border-[#2b2142] text-white font-black flex items-center justify-center shadow">✓</span>
+          <svg class="w-36 h-36 mb-2" viewBox="0 0 160 150">
+            <rect x="14" y="34" width="132" height="86" rx="12" fill="#f7eed3" stroke="#2b2142" stroke-width="3.5"/>
+            <rect x="26" y="46" width="108" height="44" rx="8" fill="#ffb3d1" stroke="#2b2142" stroke-width="2.5"/>
+            <rect x="38" y="58" width="84" height="24" rx="12" fill="#fffdf5" stroke="#2b2142" stroke-width="2.5"/>
+            <circle cx="56" cy="70" r="9" fill="#5c4399" stroke="#2b2142" stroke-width="2"/>
+            <circle cx="104" cy="70" r="9" fill="#5c4399" stroke="#2b2142" stroke-width="2"/>
+            <circle cx="56" cy="70" r="3" fill="#fff"/>
+            <circle cx="104" cy="70" r="3" fill="#fff"/>
+            <path d="M36 120 L44 102 L116 102 L124 120 Z" fill="#dfd3ff" stroke="#2b2142" stroke-width="2.5"/>
+          </svg>
+          <span class="font-bold text-lg text-[#2b2142]">Our Song</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 5: MEMORIES SEARCH SCREEN
+    ============================================================ -->
+    <section id="screen-memories" class="screen flex-col w-full min-h-[540px] p-5 sm:p-8 scrapbook-card relative">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="goTo('screen-hub')" class="pill-btn px-4 py-2 rounded-full bg-white text-sm font-bold flex items-center gap-1">
+          ← Back
+        </button>
+        <span class="text-xs font-semibold text-[#5c4399] bg-[#f3ecff] px-3 py-1 rounded-full border border-[#2b2142]">Our Memories</span>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-center gap-6 w-full">
+        <!-- Left cute orange cat sticker -->
+        <div class="hidden md:flex flex-col items-center pt-10 floaty">
+          <svg class="w-28 h-28" viewBox="0 0 120 120">
+            <path d="M28 50 L22 20 L48 38 Z" fill="#ffbe76" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M92 50 L98 20 L72 38 Z" fill="#ffbe76" stroke="#2b2142" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="66" rx="36" ry="30" fill="#ffbe76" stroke="#2b2142" stroke-width="3"/>
+            <circle cx="46" cy="62" r="4.5" fill="#2b2142"/>
+            <circle cx="74" cy="62" r="4.5" fill="#2b2142"/>
+            <path d="M54 72 Q60 78 66 72" fill="none" stroke="#2b2142" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="38" cy="70" r="5" fill="#ff8fb8" opacity="0.8"/>
+            <circle cx="82" cy="70" r="5" fill="#ff8fb8" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <div class="flex-1 w-full max-w-xl text-center">
+          <!-- Google-style multicolored heading -->
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
+            <span class="text-[#4285F4]">M</span><span class="text-[#EA4335]">e</span><span class="text-[#FBBC05]">m</span><span class="text-[#4285F4]">o</span><span class="text-[#34A853]">r</span><span class="text-[#EA4335]">i</span><span class="text-[#4285F4]">e</span><span class="text-[#FBBC05]">s</span>
+          </h1>
+
+          <!-- Search Input -->
+          <form onsubmit="event.preventDefault(); revealMemories();" class="relative max-w-md mx-auto mb-3">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+            <input
+              id="memorySearchInput"
+              type="text"
+              placeholder="Search our memories..."
+              class="w-full pl-11 pr-20 py-3 rounded-full bg-white border-[3px] border-[#2b2142] font-medium focus:outline-none focus:ring-4 focus:ring-[#c9b6ff]/60 shadow-sm"
+            />
+            <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-[#c9b6ff] border-2 border-[#2b2142] text-xs font-bold">
+              Go
+            </button>
+          </form>
+
+          <p class="text-sm font-semibold text-[#5c4399]">Every search leads back to us ✨</p>
+          <p class="text-xs text-[#6d6285] mb-4">Type anything and press Enter to discover our memories.</p>
+
+          <!-- Suggestion Chips -->
+          <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <button onclick="pickChip('our memories')" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f3ecff] border-2 border-[#2b2142] text-xs font-bold shadow-sm transition">our memories</button>
+            <button onclick="pickChip('you & me')" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f3ecff] border-2 border-[#2b2142] text-xs font-bold shadow-sm transition">you &amp; me</button>
+            <button onclick="pickChip('forever ♡')" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f3ecff] border-2 border-[#2b2142] text-xs font-bold shadow-sm transition">forever ♡</button>
+          </div>
+
+          <!-- Results Area -->
+          <div id="memoriesResults" class="hidden text-left">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-bold text-[#2b2142]">Our Memories</h3>
+              <span class="px-3 py-0.5 rounded-full bg-[#ffe066] border-2 border-[#2b2142] text-xs font-bold">4 photos</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="polaroid -rotate-2">
+                <img id="img-mem-1" src="assets/photo6.jpg" alt="Memory 1" class="w-full h-36 sm:h-40 object-cover rounded border border-[#2b2142]" />
+              </div>
+              <div class="polaroid rotate-2">
+                <img id="img-mem-2" src="assets/photo3.jpg" alt="Memory 2" class="w-full h-36 sm:h-40 object-cover rounded border border-[#2b2142]" />
+              </div>
+              <div class="polaroid rotate-1">
+                <img id="img-mem-3" src="assets/photo4.jpg" alt="Memory 3" class="w-full h-36 sm:h-40 object-cover rounded border border-[#2b2142]" />
+              </div>
+              <div class="polaroid -rotate-1">
+                <img id="img-mem-4" src="assets/photo5.jpg" alt="Memory 4" class="w-full h-36 sm:h-40 object-cover rounded border border-[#2b2142]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 6: BIRTHDAY LETTER SCREEN
+    ============================================================ -->
+    <section id="screen-letter" class="screen flex-col w-full min-h-[540px] p-5 sm:p-8 scrapbook-card relative overflow-hidden">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="goTo('screen-hub')" class="pill-btn px-4 py-2 rounded-full bg-white text-sm font-bold flex items-center gap-1">
+          ← Back
+        </button>
+        <span class="font-script text-xl text-[#6f4bd8]">For You ♡</span>
+      </div>
+
+      <div class="relative max-w-2xl mx-auto w-full pt-4">
+        <!-- Washi tape -->
+        <div class="washi-tape absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 rotate-1 z-20"></div>
+
+        <!-- Lined Cream Paper Card -->
+        <div class="lined-paper p-6 sm:p-10 relative z-10 text-[#2b2142]">
+          <div class="font-hand text-2xl sm:text-[22px] leading-[32px] space-y-4">
+            <pमेरी प्यारी बुढी पुनम केसीलाई जन्मदिनको धेरै धेरै शुभकामना! ❤️🎂</p>
+
+	    <p> मेरो माया, तिमी मेरो जीवनमा आएको त्यो सुन्दर उपहार हौ, जसले मेरो संसारलाई अझै सुन्दर बनाइदिएको           	    छ। तिम्रो मुस्कानमा मेरो खुसी छ, तिम्रो मायामा मेरो संसार छ र तिम्रो साथमा मेरो जीवनको सबैभन्दा ठूलो अर्थ छ। 	    ❤️</p>
+            <p>तिमी मेरी बुढी मात्र होइनौ, मेरी सबैभन्दा मिल्ने साथी, मेरो मुटुको धड्कन र मेरो जीवनको सबैभन्दा प्यारो 	    मान्छे हौ। तिमीलाई आफ्नो जीवनसाथीका रूपमा पाउनु मेरो जीवनको सबैभन्दा ठूलो सौभाग्य हो।</p>
+            <p>आज तिम्रो जन्मदिनमा म भगवानसँग एउटै प्रार्थना गर्छु—तिम्रो अनुहारको मुस्कान कहिल्यै नहराओस्, तिम्रा 	    आँखामा कहिल्यै दुःख नआओस् र तिम्रो जीवन सधैँ माया, खुसी र सफलताले भरिपूर्ण रहोस्।</p>
+            <p>जीवनमा जति नै उतारचढाव आए पनि, म सधैँ तिम्रो हात समातेर तिम्रो साथमा हिँड्न चाहन्छु। तिम्रो हरेक 	  	    खुसीमा हाँस्न र हरेक दुःखमा तिम्रो सहारा बन्न चाहन्छु।</p>
+	    <p>मेरो जीवनलाई यति सुन्दर बनाइदिएकोमा धन्यवाद, पुनम। तिमीसँग बिताएको हरेक पल मेरो लागि अमूल्य छ। 	    यदि मलाई अर्को जन्म पनि मिल्यो भने, म फेरि तिमीलाई नै आफ्नो जीवनसाथीका रूपमा रोज्न चाहन्छु।</p>
+	    <p> जन्मदिनको धेरै धेरै शुभकामना, मेरी प्यारी बुढी! 🥰❤️
+
+	    पुनम, तिमी मेरो आजको खुसी, भोलिको आशा र सधैँभरि माया गरिरहने मेरो जीवनसाथी हौ। शब्दले व्यक्त गर्न 	    नसक्ने गरी तिमीलाई धेरै धेरै माया गर्छु, मेरी रानी। ❤️👑🎂🫶</p>
+            <p class="font-bold text-[#6f4bd8] pt-1">Happy birthday, Feshare! I love you so much! ❤️🎂</p>
+          </div>
+        </div>
+
+        <!-- Cute Golden Dog Wearing Glasses peeking up from bottom-left -->
+        <svg class="w-28 h-28 sm:w-32 sm:h-32 -mt-10 -ml-2 relative z-20 drop-shadow" viewBox="0 0 130 130">
+          <!-- Floppy Ears -->
+          <ellipse cx="26" cy="70" rx="14" ry="26" fill="#d49b54" stroke="#2b2142" stroke-width="3" transform="rotate(14 26 70)"/>
+          <ellipse cx="104" cy="70" rx="14" ry="26" fill="#d49b54" stroke="#2b2142" stroke-width="3" transform="rotate(-14 104 70)"/>
+          <!-- Head -->
+          <circle cx="65" cy="68" r="38" fill="#f0c17d" stroke="#2b2142" stroke-width="3.5"/>
+          <!-- Glasses -->
+          <circle cx="48" cy="62" r="13" fill="rgba(255,255,255,0.6)" stroke="#2b2142" stroke-width="3"/>
+          <circle cx="82" cy="62" r="13" fill="rgba(255,255,255,0.6)" stroke="#2b2142" stroke-width="3"/>
+          <line x1="61" y1="62" x2="69" y2="62" stroke="#2b2142" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="48" cy="62" r="4.5" fill="#2b2142"/>
+          <circle cx="82" cy="62" r="4.5" fill="#2b2142"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="65" cy="77" rx="6" ry="4.5" fill="#2b2142"/>
+          <path d="M55 86 Q65 94 75 86" fill="none" stroke="#2b2142" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 7: CASSETTE / MUSIC PLAYER SCREEN
+    ============================================================ -->
+    <section id="screen-music" class="screen flex-col items-center w-full min-h-[540px] p-5 sm:p-8 scrapbook-card relative">
+      <div class="w-full flex items-center justify-between mb-4">
+        <button onclick="goTo('screen-hub')" class="pill-btn px-4 py-2 rounded-full bg-white text-sm font-bold flex items-center gap-1">
+          ← Back
+        </button>
+        <span class="text-xs font-semibold text-[#5c4399] bg-[#f3ecff] px-3 py-1 rounded-full border border-[#2b2142]">Now Playing</span>
+      </div>
+
+      <div class="relative w-full max-w-2xl pt-4">
+        <!-- Pink Washi Tape at top -->
+        <div class="washi-tape absolute top-0 left-1/2 -translate-x-1/2 w-36 h-7 -rotate-1 z-20"></div>
+
+        <!-- Scalloped Cream Media Player Card -->
+        <div class="bg-[#fcf5db] border-[3px] border-[#2b2142] rounded-[28px] p-5 sm:p-7 shadow-[0_10px_0_rgba(43,33,66,0.14)] relative z-10">
+          <!-- Embedded Purple-Tinted Video Area -->
+          <div class="relative rounded-2xl overflow-hidden border-[3px] border-[#2b2142] bg-[#1e1533] aspect-video mb-5">
+          <audio controls loop style="width:100%; margin-top:12px;">
+ 	  <source src="assets/song.mp3" type="audio/mpeg">
+	  </audio>
+          </div>
+
+          <!-- Track Info -->
+          <div class="text-center mb-4">
+            <h2 class="font-script text-2xl sm:text-3xl text-[#2b2142]">बाटो हेरेर ♡</h2>
+            <p class="text-xs tracking-[0.25em] font-bold text-[#6f4bd8] uppercase mt-1">Billie Eilish</p>
+          </div>
+
+          <!-- Decorative Progress Bar -->
+          <div class="max-w-md mx-auto">
+            <div class="w-full h-2.5 bg-white border-2 border-[#2b2142] rounded-full overflow-hidden">
+              <div id="musicProgress" class="h-full bg-[#c9b6ff] transition-all duration-500" style="width: 34%;"></div>
+            </div>
+            <div class="flex justify-between text-xs font-bold text-[#5c4399] mt-1.5">
+              <span id="musicTime">1:08</span>
+              <span>3:20</span>
+            </div>
+          </div>
+
+          <!-- Pastel Purple Controls -->
+          <div class="flex items-center justify-center gap-4 mt-4">
+            <button onclick="nudgeProgress(-10)" class="num-btn w-11 h-11 rounded-full flex items-center justify-center text-lg">⏮</button>
+            <button id="playToggleBtn" onclick="togglePlayUI()" class="num-btn w-14 h-14 rounded-full bg-[#c9b6ff] flex items-center justify-center text-xl font-bold">
+              ▶
+            </button>
+            <button onclick="nudgeProgress(10)" class="num-btn w-11 h-11 rounded-full flex items-center justify-center text-lg">⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CUSTOMIZER MODAL (Upload your own photos & change passcode)
+  ============================================================ -->
+  <div id="customizerModal" class="hidden fixed inset-0 z-50 bg-[#2b2142]/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#fffdf5] border-[3px] border-[#2b2142] rounded-3xl p-6 w-full max-w-md shadow-[0_12px_0_rgba(43,33,66,0.2)] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-xl text-[#2b2142]">Customize Your Gift ♡</h3>
+        <button onclick="closeCustomizer()" class="w-8 h-8 rounded-full border-2 border-[#2b2142] font-bold bg-white">×</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-bold mb-1">Passcode (4 digits)</label>
+          <input id="customPasscode" type="text" maxlength="4" value="2005" class="w-full px-3 py-2 rounded-xl border-2 border-[#2b2142] bg-white font-bold tracking-widest" />
+        </div>
+
+        <hr class="border-[#2b2142]/20" />
+
+        <div>
+          <label class="block font-bold mb-1">Lock Screen Photo</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-lock')" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Camera Banner Photo</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-banner')" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Memory Photo 1</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-mem-1')" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Memory Photo 2</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-mem-2')" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Memory Photo 3</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-mem-3')" class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Memory Photo 4</label>
+          <input type="file" accept="image/*" onchange="replacePhoto(event, 'img-mem-4')" class="w-full text-xs" />
+        </div>
+      </div>
+
+      <button onclick="saveCustomizer()" class="pill-btn mt-6 w-full py-2.5 rounded-full bg-[#c9b6ff] font-bold">
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // STATE & AUDIO (Tone.js cute pop sound)
+    // ============================================================
+    let PASSCODE = "2005";
+    let entered = "";
+    let soundEnabled = true;
+    let progressPct = 34;
+    let isPlayingUI = false;
+
+    function playClick(freq = 540) {
+      if (!soundEnabled) return;
+      try {
+        const synth = new Tone.Synth({
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.005, decay: 0.08, sustain: 0, release: 0.08 }
+        }).toDestination();
+        synth.volume.value = -14;
+        synth.triggerAttackRelease(freq, "32n");
+      } catch (e) {
+        // Ignore if audio context isn't unlocked yet
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = soundEnabled ? "Sound On" : "Muted";
+    }
+
+    // ============================================================
+    // SCREEN NAVIGATION
+    // ============================================================
+    function goTo(screenId) {
+      playClick(620);
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add("active");
+    }
+
+    // ============================================================
+    // SCREEN 1: PASSCODE KEYPAD
+    // ============================================================
+    const keypad = document.getElementById("keypad");
+    const dotsWrap = document.getElementById("passcodeDots");
+    const lockMsg = document.getElementById("lockMsg");
+    const passcodePanel = document.getElementById("passcodePanel");
+
+    function updateDots() {
+      const boxes = dotsWrap.children;
+      for (let i = 0; i < 4; i++) {
+        boxes[i].textContent = entered[i] ? "•" : "";
+      }
+    }
+
+    const keys = [
+      "1", "2", "3",
+      "4", "5", "6",
+      "7", "8", "9",
+      "⌫", "0", "✓"
+    ];
+
+    keys.forEach(k => {
+      const btn = document.createElement("button");
+      btn.className = "num-btn w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full text-xl font-bold mx-auto flex items-center justify-center";
+      if (k === "✓") btn.classList.add("bg-[#ffe066]");
+      btn.textContent = k;
+      btn.onclick = () => {
+        if (k === "⌫") {
+          playClick(380);
+          entered = entered.slice(0, -1);
+          lockMsg.textContent = "";
+          updateDots();
+        } else if (k === "✓") {
+          if (entered === PASSCODE) {
+            playClick(820);
+            goTo("screen-tease");
+          } else {
+            playClick(220);
+            lockMsg.textContent = `Oops! Hint: try ${PASSCODE}`;
+            passcodePanel.classList.remove("shake");
+            void passcodePanel.offsetWidth;
+            passcodePanel.classList.add("shake");
+            entered = "";
+            updateDots();
+          }
+        } else if (entered.length < 4) {
+          playClick(520 + entered.length * 45);
+          entered += k;
+          lockMsg.textContent = "";
+          updateDots();
+        }
+      };
+      keypad.appendChild(btn);
+    });
+
+    // ============================================================
+    // SCREEN 2: TEASE ("No" sad reaction)
+    // ============================================================
+    function showSadTease() {
+      playClick(280);
+      document.getElementById("tease-happy").classList.add("hidden");
+      document.getElementById("tease-sad").classList.remove("hidden");
+      document.getElementById("tease-sad").classList.add("flex");
+    }
+
+    // ============================================================
+    // SCREEN 4: HUB
+    // ============================================================
+    function openHubItem(screenId, badgeId) {
+      const badge = document.getElementById(badgeId);
+      if (badge) {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+      }
+      goTo(screenId);
+    }
+
+    // ============================================================
+    // SCREEN 5: MEMORIES SEARCH
+    // ============================================================
+    function pickChip(text) {
+      document.getElementById("memorySearchInput").value = text;
+      revealMemories();
+    }
+
+    function revealMemories() {
+      playClick(680);
+      document.getElementById("memoriesResults").classList.remove("hidden");
+    }
+
+    // ============================================================
+    // SCREEN 7: MUSIC PLAYER UI
+    // ============================================================
+    function nudgeProgress(delta) {
+      playClick(520);
+      progressPct = Math.max(0, Math.min(100, progressPct + delta));
+      document.getElementById("musicProgress").style.width = progressPct + "%";
+      const totalSec = Math.round((progressPct / 100) * 200);
+      const m = Math.floor(totalSec / 60);
+      const s = String(totalSec % 60).padStart(2, "0");
+      document.getElementById("musicTime").textContent = `${m}:${s}`;
+    }
+
+    function togglePlayUI() {
+      playClick(600);
+      isPlayingUI = !isPlayingUI;
+      document.getElementById("playToggleBtn").textContent = isPlayingUI ? "⏸" : "▶";
+    }
+
+    // ============================================================
+    // CUSTOMIZER MODAL
+    // ============================================================
+    function openCustomizer() {
+      playClick(560);
+      const m = document.getElementById("customizerModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.getElementById("customPasscode").value = PASSCODE;
+    }
+
+    function closeCustomizer() {
+      const m = document.getElementById("customizerModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function saveCustomizer() {
+      const val = document.getElementById("customPasscode").value.trim();
+      if (/^\d{4}$/.test(val)) {
+        PASSCODE = val;
+      }
+      playClick(760);
+      closeCustomizer();
+    }
+
+    function replacePhoto(event, imgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById(imgId);
+        if (img) img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html> 
